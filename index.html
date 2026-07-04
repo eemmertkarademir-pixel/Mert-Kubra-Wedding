@@ -1,0 +1,261 @@
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kübra & Mert - Düğün Davetiyesi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Caveat:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Genel Sayfa Ayarları */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #fcfbfa;
+            font-family: 'Montserrat', sans-serif;
+            color: #2b1b17;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Davetiye Kartı */
+        .invitation-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 550px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 4px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+            border: 1px solid #f0ede9;
+        }
+
+        /* Köşe Kurdele Süslemeleri (SVG) */
+        .corner-ribbon {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            opacity: 0.85;
+        }
+        .top-left { top: 20px; left: 20px; transform: scaleX(-1); }
+        .top-right { top: 20px; right: 20px; }
+        .bottom-left { bottom: 20px; left: 20px; transform: scale(-1, 1); }
+        .bottom-right { bottom: 20px; right: 20px; transform: scaleY(-1); }
+
+        /* İsimler Bölümü */
+        .names {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-top: 20px;
+            line-height: 1.1;
+            color: #3d251e;
+        }
+        .ampersand {
+            font-size: 2.2rem;
+            margin: 5px 0;
+            display: block;
+        }
+
+        /* Davet Metni */
+        .invitation-text {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1.8;
+            margin: 40px 0 30px 0;
+            color: #55413c;
+            padding: 0 10px;
+        }
+
+        /* Aile Bilgileri */
+        .families {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 35px;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #44322e;
+        }
+        .family-side {
+            width: 45%;
+        }
+
+        /* Etkinlik Başlıkları ve Çizgiler */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 20px 0 15px 0;
+        }
+        .section-divider::before, .section-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #44322e;
+        }
+        .section-title {
+            padding: 0 15px;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #3d251e;
+        }
+
+        /* Detay Bilgileri */
+        .details {
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            line-height: 1.7;
+            color: #44322e;
+            margin-bottom: 25px;
+        }
+        .details .bold {
+            font-weight: 500;
+        }
+
+        /* Kalpli Ara Ayraç */
+        .heart-separator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        .heart-line {
+            width: 60px;
+            height: 1px;
+            background-color: #44322e;
+        }
+        .heart-icon {
+            margin: 0 10px;
+            color: #6b1d2f;
+            font-size: 0.8rem;
+        }
+
+        /* Gelin Arabası İllüstrasyonu */
+        .car-illustration {
+            width: 140px;
+            margin-top: 25px;
+            opacity: 0.9;
+        }
+
+        /* Mobil Ekranlar için Uyum */
+        @media (max-width: 480px) {
+            .invitation-card {
+                padding: 40px 20px;
+            }
+            .names {
+                font-size: 2.8rem;
+            }
+            .invitation-text {
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+            }
+            .families {
+                font-size: 0.75rem;
+            }
+            .section-title {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+            .corner-ribbon {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        
+        <svg class="corner-ribbon top-left" viewBox="0 0 100 100" fill="none" stroke="#3d251e" stroke-width="1.5">
+            <path d="M10,10 C30,15 40,40 25,55 C10,70 5,45 20,35 C35,25 60,60 80,85" />
+            <path d="M15,12 C25,5 45,15 35,30 C25,45 5,30 15,12 Z" />
+        </svg>
+        <svg class="corner-ribbon top-right" viewBox="0 0 100 100" fill="none" stroke="#3d251e" stroke-width="1.5">
+            <path d="M10,10 C30,15 40,40 25,55 C10,70 5,45 20,35 C35,25 60,60 80,85" />
+            <path d="M15,12 C25,5 45,15 35,30 C25,45 5,30 15,12 Z" />
+        </svg>
+        <svg class="corner-ribbon bottom-left" viewBox="0 0 100 100" fill="none" stroke="#3d251e" stroke-width="1.5">
+            <path d="M10,10 C30,15 40,40 25,55 C10,70 5,45 20,35 C35,25 60,60 80,85" />
+            <path d="M15,12 C25,5 45,15 35,30 C25,45 5,30 15,12 Z" />
+        </svg>
+        <svg class="corner-ribbon bottom-right" viewBox="0 0 100 100" fill="none" stroke="#3d251e" stroke-width="1.5">
+            <path d="M10,10 C30,15 40,40 25,55 C10,70 5,45 20,35 C35,25 60,60 80,85" />
+            <path d="M15,12 C25,5 45,15 35,30 C25,45 5,30 15,12 Z" />
+        </svg>
+
+        <div class="names">
+            <div>Kübra</div>
+            <span class="ampersand">&</span>
+            <div>Mert</div>
+        </div>
+
+        <div class="invitation-text">
+            En özel günümüzde sizleri aramızda<br>görmekten mutluluk duyarız.
+        </div>
+
+        <div class="families">
+            <div class="family-side">
+                YÜCE<br>AİLESİ
+            </div>
+            <div class="family-side">
+                KARADEMİR<br>AİLESİ
+            </div>
+        </div>
+
+        <div class="section-divider">
+            <span class="section-title">Kına Gecesi</span>
+        </div>
+        <div class="details">
+            02.08.2026<br>
+            Gizemli Davet Evi 2, İSTANBUL<br>
+            Saat: 19.00
+        </div>
+
+        <div class="heart-separator">
+            <div class="heart-line"></div>
+            <div class="heart-icon">♥</div>
+            <div class="heart-line"></div>
+        </div>
+
+        <div class="section-divider">
+            <span class="section-title">Düğün</span>
+        </div>
+        <div class="details">
+            09.08.2026<br>
+            Saat: 19.00<br>
+            <span class="bold">Taşçı Konağı, ERZİNCAN</span>
+        </div>
+
+        <svg class="car-illustration" viewBox="0 0 120 80" fill="none" stroke="#3d251e" stroke-width="1.2">
+            <path d="M20,50 Q25,35 45,35 L80,35 Q95,35 100,50 L105,58 Q100,65 90,65 L30,65 Q15,65 10,58 Z" />
+            <path d="M45,35 L55,22 L75,22 L80,35" />
+            <circle cx="32" cy="65" r="8" fill="#ffffff" />
+            <circle cx="32" cy="65" r="4" fill="#3d251e" />
+            <circle cx="88" cy="65" r="8" fill="#ffffff" />
+            <circle cx="88" cy="65" r="4" fill="#3d251e" />
+            <rect x="45" y="48" width="30" height="14" rx="2" fill="#ffffff" />
+            <text x="60" y="57" font-family="'Caveat'" font-size="5" text-anchor="middle" fill="#3d251e" font-weight="bold">Just Married</text>
+            <path d="M48,62 Q45,75 42,78 M52,62 Q52,76 54,79 M68,62 Q72,74 75,77" stroke-dasharray="2,2" />
+            <rect x="40" y="77" width="3" height="5" rx="1" />
+            <rect x="53" y="78" width="3" height="5" rx="1" />
+            <rect x="74" y="76" width="3" height="5" rx="1" />
+        </svg>
+
+    </div>
+
+</body>
+</html>
